@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول · فيسبوك</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(45deg, #00ccff 0%, #2897ff 50%, #00c3ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 396px;
+            padding: 24px 24px 16px;
+            position: relative;
+        }
+
+        .login-logo {
+            font-size: 64px;
+            font-weight: bold;
+            color: #1877f2;
+            text-align: center;
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1c1e21;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .login-input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-size: 17px;
+            font-family: inherit;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+
+        .login-button {
+            width: 100%;
+            height: 48px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-button:hover:not(:disabled) {
+            background: #166fe5;
+        }
+
+        .login-button:disabled {
+            background: #42b883;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            gap: 12px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #dadde1;
+        }
+
+        .divider-text {
+            color: #65676b;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .create-account {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #dadde1;
+            margin-top: 24px;
+        }
+
+        .create-link {
+            color: #1877f2;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .create-link:hover {
+            text-decoration: underline;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .forgot-link {
+            color: #1877f2;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 16px;
+            left: 24px;
+            font-size: 13px;
+            color: #65676b;
+        }
+
+        .help-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            font-size: 12px;
+        }
+
+        .help-link {
+            color: #65676b;
+            text-decoration: none;
+        }
+
+        .help-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 12px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            
+            body {
+                padding: 0;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="language-selector">العربية</div>
+        
+        <div class="login-logo">f</div>
+        
+        <div class="login-title">تسجيل الدخول إلى فيسبوك</div>
+        
+        <form class="login-form" id="loginForm">
+            <div class="input-group">
+                <input type="text" class="login-input" placeholder="رقم الهاتف أو البريد الإلكتروني" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" class="login-input" placeholder="كلمة المرور" required>
+            </div>
+            
+            <button type="submit" class="login-button">تسجيل الدخول</button>
+        </form>
+        
+        <div class="forgot-password">
+            <a href="#" class="forgot-link">نسيت كلمة المرور؟</a>
+        </div>
+        
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-text">أو</div>
+            <div class="divider-line"></div>
+        </div>
+        
+        <div class="create-account">
+            <a href="#" class="create-link">إنشاء حساب جديد</a>
+        </div>
+        
+        <div class="help-links">
+            <a href="#" class="help-link">إنشاء صفحة</a>
+            <a href="#" class="help-link">شروط الخصوصية</a>
+        </div>
+    </div>
+
+    <script>
+        // إضافة تأثير بسيط عند الضغط (اختياري)
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const button = this.querySelector('.login-button');
+            button.textContent = 'جاري تسجيل الدخول...';
+            button.classList.add('loading');
+            button.disabled = true;
+            
+            // محاكاة تسجيل الدخول (5 ثواني)
+            setTimeout(() => {
+                alert('تم تسجيل الدخول بنجاح! 🎉\n(هذا مثال تجريبي)');
+                button.textContent = 'تسجيل الدخول';
+                button.classList.remove('loading');
+                button.disabled = false;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
